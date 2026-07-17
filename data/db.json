@@ -1,0 +1,243 @@
+{
+  "playlists": [
+    {
+      "id": "playlist-1",
+      "name": "Chill Lofi Study Beats",
+      "description": "Perfect background lofi beats for focused coding and late night studying.",
+      "coverUrl": "https://images.unsplash.com/photo-1518495973542-4542c06a5843?auto=format&fit=crop&q=80&w=300",
+      "songs": [
+        {
+          "id": "song-6",
+          "title": "Lost in Lofi",
+          "artist": "Study Companion",
+          "album": "Chill Beats Vol. 4",
+          "duration": 195,
+          "audioUrl": "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-12.mp3",
+          "coverUrl": "https://images.unsplash.com/photo-1518495973542-4542c06a5843?auto=format&fit=crop&q=80&w=300",
+          "genre": "Lofi",
+          "lyrics": [
+            {
+              "time": 0,
+              "text": "[Vinyl crackle and warm electric piano keys]"
+            },
+            {
+              "time": 15,
+              "text": "Focusing the mind, letting stresses fade"
+            },
+            {
+              "time": 30,
+              "text": "Underneath the warm umbrella shade"
+            },
+            {
+              "time": 45,
+              "text": "Just a repetitive, relaxing beat"
+            },
+            {
+              "time": 60,
+              "text": "Moving gently through the rainy street"
+            }
+          ],
+          "isLiked": true
+        },
+        {
+          "id": "song-4",
+          "title": "Morning Latte",
+          "artist": "Sarah Jenkins",
+          "album": "Acoustic Coziness",
+          "duration": 256,
+          "audioUrl": "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-8.mp3",
+          "coverUrl": "https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?auto=format&fit=crop&q=80&w=300",
+          "genre": "Indie Folk",
+          "lyrics": [
+            {
+              "time": 0,
+              "text": "[Gentle acoustic guitar strumming]"
+            },
+            {
+              "time": 8,
+              "text": "Steam rising from my ceramic cup"
+            },
+            {
+              "time": 16,
+              "text": "Watching the sleepy world wake up"
+            },
+            {
+              "time": 24,
+              "text": "A quiet breeze through the kitchen door"
+            },
+            {
+              "time": 32,
+              "text": "I couldn't ask for anything more"
+            },
+            {
+              "time": 40,
+              "text": "You and me, and a morning latte"
+            },
+            {
+              "time": 48,
+              "text": "Watching the golden clouds slide away"
+            }
+          ],
+          "isLiked": false
+        },
+        {
+          "id": "song-1",
+          "title": "Neon Nights",
+          "artist": "HOME",
+          "album": "Resonance Waves",
+          "duration": 232,
+          "audioUrl": "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3",
+          "coverUrl": "https://images.unsplash.com/photo-1614613535308-eb5fbd3d2c17?auto=format&fit=crop&q=80&w=300",
+          "genre": "Synthwave",
+          "lyrics": [
+            {
+              "time": 0,
+              "text": "[Instrumental Synth Intro]"
+            },
+            {
+              "time": 10,
+              "text": "Flickering lights in the driving rain"
+            },
+            {
+              "time": 18,
+              "text": "Neon glow, washing down the drain"
+            },
+            {
+              "time": 26,
+              "text": "Lost in the current, we run away"
+            },
+            {
+              "time": 34,
+              "text": "To a city where night is the only day"
+            },
+            {
+              "time": 42,
+              "text": "[Searing Synthesizer Chorus]"
+            },
+            {
+              "time": 55,
+              "text": "We are the resonance in the dark"
+            },
+            {
+              "time": 63,
+              "text": "Leaving a trial, a glowing spark"
+            },
+            {
+              "time": 71,
+              "text": "No speed limits, we never slow"
+            },
+            {
+              "time": 79,
+              "text": "Just ride the neon synthwave flow"
+            },
+            {
+              "time": 95,
+              "text": "[Acoustic Synth Solo]"
+            }
+          ],
+          "isLiked": true
+        }
+      ],
+      "isPublic": true,
+      "createdAt": "2026-07-14T18:54:39.537Z"
+    },
+    {
+      "id": "playlist-2",
+      "name": "Modern Jazz Collective",
+      "description": "Smooth and complex jazz improvisations to ease your evening.",
+      "coverUrl": "https://images.unsplash.com/photo-1511192336575-5a79af67a629?auto=format&fit=crop&q=80&w=300",
+      "songs": [
+        {
+          "id": "song-2",
+          "title": "Kind of Blue",
+          "artist": "Miles Modern Quartet",
+          "album": "Legendary Sessions",
+          "duration": 304,
+          "audioUrl": "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-3.mp3",
+          "coverUrl": "https://images.unsplash.com/photo-1511192336575-5a79af67a629?auto=format&fit=crop&q=80&w=300",
+          "genre": "Jazz",
+          "lyrics": [
+            {
+              "time": 0,
+              "text": "[Mellow double bass introductory riff]"
+            },
+            {
+              "time": 15,
+              "text": "[Soft brass melody enters]"
+            },
+            {
+              "time": 30,
+              "text": "A smoke filled room, a midnight bell"
+            },
+            {
+              "time": 45,
+              "text": "The secrets that the shadows tell"
+            },
+            {
+              "time": 60,
+              "text": "No words are spoken, none are true"
+            },
+            {
+              "time": 75,
+              "text": "It's just the classic kind of blue"
+            },
+            {
+              "time": 90,
+              "text": "[Extended soft trumpet solo improvisation]"
+            }
+          ],
+          "isLiked": false
+        },
+        {
+          "id": "song-4",
+          "title": "Morning Latte",
+          "artist": "Sarah Jenkins",
+          "album": "Acoustic Coziness",
+          "duration": 256,
+          "audioUrl": "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-8.mp3",
+          "coverUrl": "https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?auto=format&fit=crop&q=80&w=300",
+          "genre": "Indie Folk",
+          "lyrics": [
+            {
+              "time": 0,
+              "text": "[Gentle acoustic guitar strumming]"
+            },
+            {
+              "time": 8,
+              "text": "Steam rising from my ceramic cup"
+            },
+            {
+              "time": 16,
+              "text": "Watching the sleepy world wake up"
+            },
+            {
+              "time": 24,
+              "text": "A quiet breeze through the kitchen door"
+            },
+            {
+              "time": 32,
+              "text": "I couldn't ask for anything more"
+            },
+            {
+              "time": 40,
+              "text": "You and me, and a morning latte"
+            },
+            {
+              "time": 48,
+              "text": "Watching the golden clouds slide away"
+            }
+          ],
+          "isLiked": false
+        }
+      ],
+      "isPublic": true,
+      "createdAt": "2026-07-14T18:54:39.538Z"
+    }
+  ],
+  "likedSongs": [
+    "song-1",
+    "song-3",
+    "song-6"
+  ],
+  "history": []
+}

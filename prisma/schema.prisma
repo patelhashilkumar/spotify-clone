@@ -1,0 +1,228 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = "file:./dev.db"
+}
+
+model User {
+  id           String   @id @default(uuid())
+  email        String   @unique
+  passwordHash String?
+  name         String
+  avatarUrl    String?
+  bio          String?
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  // Relationships
+  playlists     Playlist[]
+  likes         Like[]
+  history       PlaybackHistory[]
+  downloads     Download[]
+  subscriptions Subscription[]
+  payments      Payment[]
+  notifications Notification[]
+  comments      Comment[]
+
+  // Followers/Following
+  followers Follower[] @relation("UserFollowers")
+  following Follower[] @relation("UserFollowing")
+}
+
+model Artist {
+  id               String   @id @default(uuid())
+  name             String   @unique
+  bio              String?
+  avatarUrl        String?
+  bannerUrl        String?
+  monthlyListeners Int      @default(0)
+  createdAt        DateTime @default(now())
+  updatedAt        DateTime @updatedAt
+
+  // Relationships
+  albums    Album[]
+  songs     Song[]
+  followers Follower[] @relation("ArtistFollowers")
+}
+
+model Album {
+  id          String   @id @default(uuid())
+  title       String
+  coverUrl    String
+  releaseDate DateTime
+  genre       String
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  // Relationships
+  artistId String
+  artist   Artist @relation(fields: [artistId], references: [id], onDelete: Cascade)
+  songs    Song[]
+}
+
+model Song {
+  id        String   @id @default(uuid())
+  title     String
+  audioUrl  String
+  coverUrl  String
+  duration  Int // in seconds
+  lyrics    String? // JSON string or sync lyrics format
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  // Relationships
+  artistId String
+  artist   Artist  @relation(fields: [artistId], references: [id], onDelete: Cascade)
+  albumId  String?
+  album    Album?  @relation(fields: [albumId], references: [id], onDelete: SetNull)
+
+  genres        Genre[]           @relation("SongGenres")
+  playlistSongs PlaylistSong[]
+  likes         Like[]
+  history       PlaybackHistory[]
+  downloads     Download[]
+  Comment       Comment[]
+}
+
+model Genre {
+  id    String @id @default(uuid())
+  name  String @unique
+  songs Song[] @relation("SongGenres")
+}
+
+model Playlist {
+  id          String   @id @default(uuid())
+  name        String
+  description String?
+  coverUrl    String?
+  isPublic    Boolean  @default(true)
+  isCollab    Boolean  @default(false)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  // Relationships
+  userId String
+  user   User           @relation(fields: [userId], references: [id], onDelete: Cascade)
+  songs  PlaylistSong[]
+}
+
+model PlaylistSong {
+  id       String   @id @default(uuid())
+  addedAt  DateTime @default(now())
+  position Int      @default(0)
+
+  // Relationships
+  playlistId String
+  playlist   Playlist @relation(fields: [playlistId], references: [id], onDelete: Cascade)
+  songId     String
+  song       Song     @relation(fields: [songId], references: [id], onDelete: Cascade)
+
+  @@unique([playlistId, songId])
+}
+
+model Like {
+  id        String   @id @default(uuid())
+  createdAt DateTime @default(now())
+
+  // Relationships
+  userId String
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+  songId String
+  song   Song   @relation(fields: [songId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, songId])
+}
+
+model PlaybackHistory {
+  id       String   @id @default(uuid())
+  playedAt DateTime @default(now())
+
+  // Relationships
+  userId String
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+  songId String
+  song   Song   @relation(fields: [songId], references: [id], onDelete: Cascade)
+}
+
+model Follower {
+  id        String   @id @default(uuid())
+  createdAt DateTime @default(now())
+
+  // Relationships
+  followerId String
+  follower   User   @relation("UserFollowing", fields: [followerId], references: [id], onDelete: Cascade)
+
+  // Can follow either a user or an artist
+  followingUserId String?
+  followingUser   User?   @relation("UserFollowers", fields: [followingUserId], references: [id], onDelete: Cascade)
+
+  followingArtistId String?
+  followingArtist   Artist? @relation("ArtistFollowers", fields: [followingArtistId], references: [id], onDelete: Cascade)
+}
+
+model Download {
+  id           String   @id @default(uuid())
+  downloadedAt DateTime @default(now())
+
+  // Relationships
+  userId String
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+  songId String
+  song   Song   @relation(fields: [songId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, songId])
+}
+
+model Subscription {
+  id        String   @id @default(uuid())
+  plan      String // e.g., "PREMIUM", "FAMILY"
+  active    Boolean  @default(true)
+  startDate DateTime @default(now())
+  endDate   DateTime
+
+  // Relationships
+  userId String
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model Payment {
+  id        String   @id @default(uuid())
+  amount    Float
+  currency  String   @default("USD")
+  status    String // e.g., "SUCCESS", "FAILED"
+  createdAt DateTime @default(now())
+
+  // Relationships
+  userId String
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model Notification {
+  id        String   @id @default(uuid())
+  title     String
+  message   String
+  isRead    Boolean  @default(false)
+  createdAt DateTime @default(now())
+
+  // Relationships
+  userId String
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model Comment {
+  id        String   @id @default(uuid())
+  content   String
+  createdAt DateTime @default(now())
+
+  // Relationships
+  userId String
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+  songId String
+  song   Song   @relation(fields: [songId], references: [id], onDelete: Cascade)
+}
