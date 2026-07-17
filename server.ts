@@ -2,7 +2,6 @@ import express, { Request, Response } from 'express';
 import { createServer as createViteServer } from 'vite';
 import path from 'path';
 import { fileURLToPath } from 'url';
-import { GoogleGenAI } from '@google/genai';
 import fs from 'fs';
 import multer from 'multer';
 import dotenv from 'dotenv';
@@ -31,22 +30,7 @@ const storage = multer.diskStorage({
 const upload = multer({ storage });
 
 
-// Initialize Gemini SDK with telemetry header
-const geminiApiKey = process.env.GEMINI_API_KEY;
-let ai: GoogleGenAI | null = null;
-
-if (geminiApiKey) {
-  ai = new GoogleGenAI({
-    apiKey: geminiApiKey,
-    httpOptions: {
-      headers: {
-        'User-Agent': 'aistudio-build',
-      },
-    },
-  });
-} else {
-  console.warn('GEMINI_API_KEY is not defined. AI features will fallback to client-side heuristics.');
-}
+// AI disabled per user request.
 
 // Default High-Quality Music Database
 interface Song {
@@ -483,14 +467,13 @@ app.get('/api/friends', (req: Request, res: Response) => {
 });
 
 // POST AI Recommendation using Gemini
-app.post('/api/ai-recommendations', async (req: Request, res: Response) => {
-  const { history } = req.body; // array of recently played songs
-  
-  if (!ai) {
-    return res.json({
-      note: "Keep riding the waves! Based on your chill moods, we suggest keeping the lofi tunes rolling for optimized flow state.",
-      suggestions: [DEFAULT_SONGS[0].title, DEFAULT_SONGS[5].title]
-    });
+app.post('/api/ai-recommendations', (req: Request, res: Response) => {
+  const { history } = req.body;
+  res.json({
+    note: "Keep riding the waves! Based on your chill moods, we suggest keeping the lofi tunes rolling for optimized flow state.",
+    suggestions: [DEFAULT_SONGS[0].title, DEFAULT_SONGS[5].title]
+  });
+});
   }
 
   try {
@@ -526,11 +509,40 @@ Return ONLY a valid JSON object matching this schema:
 });
 
 // POST AI Playlist Generator using Gemini
-app.post('/api/ai-playlist', async (req: Request, res: Response) => {
+app.post('/api/ai-playlist', (req: Request, res: Response) => {
   const { prompt } = req.body;
 
   if (!prompt) {
     return res.status(400).json({ error: 'Prompt is required' });
+  }
+
+  const getFallbackPlaylist = (userPrompt: string): Playlist => {
+    const lower = userPrompt.toLowerCase();
+    let selected: Song[] = [];
+    if (lower.includes('synth') || lower.includes('night') || lower.includes('neon') || lower.includes('drive')) {
+      const alls = getAllSongs(); selected = [alls[0], alls[2]];
+    } else if (lower.includes('study') || lower.includes('focus') || lower.includes('relax') || lower.includes('lofi')) {
+      const alls = getAllSongs(); selected = [alls[5] || alls[0], alls[3] || alls[0]];
+    } else {
+      const alls = getAllSongs(); selected = [alls[1] || alls[0], alls[4] || alls[0]];
+    }
+    
+    return {
+      id: `playlist-ai-${Date.now()}`,
+      name: `AI: ${userPrompt.slice(0, 20)}`,
+      description: `AI-Curation tailored specifically for: "${userPrompt}"`,
+      coverUrl: 'https://images.unsplash.com/photo-1614613535308-eb5fbd3d2c17?auto=format&fit=crop&q=80&w=300',
+      songs: selected,
+      isPublic: true,
+      createdAt: new Date().toISOString()
+    };
+  };
+
+  const newP = getFallbackPlaylist(prompt);
+  db.playlists.push(newP);
+  saveDb();
+  return res.json(newP);
+});
   }
 
   const getFallbackPlaylist = (userPrompt: string): Playlist => {
@@ -613,15 +625,14 @@ Return ONLY a valid JSON object matching this schema:
 });
 
 // POST Spotify Wrapped Simulation
-app.post('/api/wrapped', async (req: Request, res: Response) => {
+app.post('/api/wrapped', (req: Request, res: Response) => {
   const { topGenre, totalMinutes, listenCount } = req.body;
-
-  if (!ai) {
-    return res.json({
-      title: "The Synthwave Architect",
-      subline: "You lived in the neon future of SoundWaves.",
-      summary: "You listened to 1,240 minutes of retro electronic synthwaves this year. Your top artist is HOME. You are in the top 3% of listeners of Neon Nights."
-    });
+  return res.json({
+    title: "The Synthwave Architect",
+    subline: "You lived in the neon future of SoundWaves.",
+    summary: "You listened to 1,240 minutes of retro electronic synthwaves this year. Your top artist is HOME. You are in the top 3% of listeners of Neon Nights."
+  });
+});
   }
 
   try {
