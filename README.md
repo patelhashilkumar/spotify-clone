@@ -13,14 +13,14 @@
 <i>Browse songs, build playlists, like tracks and upload your own, in an animated interface.</i></p>
 
 <p align="center">
-  <a href="#-quickstart"><b>💻 Quickstart</b></a> |
-  <a href="#-features"><b>✨ Features</b></a> |
-  <a href="#-api"><b>📝 API</b></a>
+  <a href="#quickstart"><b>Quickstart</b></a> |
+  <a href="#features"><b>Features</b></a> |
+  <a href="#api"><b>API</b></a>
 </p>
 
----
+<p align="center"><img src="docs/assets/divider.svg" alt="" width="100%"></p>
 
-## ✨ Features
+## Features
 
 | Feature | What it does |
 |---|---|
@@ -32,20 +32,15 @@
 
 > A learning project, not affiliated with Spotify. The recommendation and year-in-review endpoints return sample text.
 
----
+<p align="center"><img src="docs/assets/divider.svg" alt="" width="100%"></p>
 
-## 🛠️ How it works
+## How it works
 
-```mermaid
-flowchart LR
-    A["React app<br/>src/"] --> B["Express<br/>server.ts"]
-    B --> C["Prisma"]
-    C --> D[("SQLite")]
-```
+<p align="center"><img src="docs/assets/flow.svg" alt="Animated diagram of how Spotify Clone works" width="100%"></p>
 
----
+<p align="center"><img src="docs/assets/divider.svg" alt="" width="100%"></p>
 
-## 💻 Quickstart
+## Quickstart
 
 You need Node.js 18 or newer.
 
@@ -60,9 +55,9 @@ npm run dev
 
 Open **http://localhost:3000**.
 
----
+<p align="center"><img src="docs/assets/divider.svg" alt="" width="100%"></p>
 
-## 📝 API
+## API
 
 | Path | Purpose |
 |---|---|
@@ -72,9 +67,9 @@ Open **http://localhost:3000**.
 | `PUT` `DELETE /api/playlists/:id` | Change or remove a playlist |
 | `POST /api/upload` | Upload a song |
 
----
+<p align="center"><img src="docs/assets/divider.svg" alt="" width="100%"></p>
 
-## 🗂️ Repository
+## Repository
 
 ```text
 src/          React interface
@@ -83,8 +78,8 @@ prisma/       database schema and seed
 public/       audio files
 ```
 
----
+<p align="center"><img src="docs/assets/divider.svg" alt="" width="100%"></p>
 
-## 📄 License
+## License
 
 MIT
