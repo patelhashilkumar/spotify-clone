@@ -1,55 +1,90 @@
-<div align="center">
-  <img src="https://storage.googleapis.com/pr-newsroom-wp/1/2018/11/Spotify_Logo_RGB_Green.png" alt="Spotify Logo" width="200" />
-  <h1>Spotify Clone</h1>
-  <p>A full-stack Spotify clone featuring beautiful animations and modern web technologies.</p>
-</div>
+<p align="center">
+  <img src="docs/assets/banner.svg" alt="Spotify Clone" width="100%">
+</p>
 
-## 🚀 Features
+<p align="center">
+  <img alt="React: 19" src="https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=white">
+  <img alt="style: Tailwind CSS 4" src="https://img.shields.io/badge/style-Tailwind%20CSS%204-06B6D4?logo=tailwindcss&logoColor=white">
+  <img alt="server: Express" src="https://img.shields.io/badge/server-Express-000000?logo=express&logoColor=white">
+  <img alt="database: Prisma + SQLite" src="https://img.shields.io/badge/database-Prisma%20%2B%20SQLite-2D3748?logo=prisma&logoColor=white">
+</p>
 
-- **Modern UI/UX**: Designed to look and feel like the real Spotify, utilizing smooth animations with Framer Motion.
-- **Offline Curations**: Includes offline curated fallback playlists and music discovery paths.
-- **Responsive Design**: Fully responsive layout tailored for all device sizes using Tailwind CSS.
-- **Robust Backend**: Fast and scalable backend powered by Express and Prisma ORM.
+<p align="center"><b>A practice clone of a music streaming app</b><br>
+<i>Browse songs, build playlists, like tracks and upload your own, in an animated interface.</i></p>
 
-## 🛠️ Tech Stack
+<p align="center">
+  <a href="#-quickstart"><b>💻 Quickstart</b></a> |
+  <a href="#-features"><b>✨ Features</b></a> |
+  <a href="#-api"><b>📝 API</b></a>
+</p>
 
-- **Frontend**: React 19, Vite, Tailwind CSS 4, Framer Motion, Lucide React
-- **Backend**: Node.js, Express
-- **Database**: Prisma ORM, SQLite (local)
+---
 
-## ⚙️ Getting Started
+## ✨ Features
 
-### Prerequisites
+| Feature | What it does |
+|---|---|
+| **Player** | Play music with an audio visualiser |
+| **Playlists** | Create, edit and delete |
+| **Likes** | Save favourite songs |
+| **Upload** | Add your own track |
+| **Responsive** | Works on phones and desktops |
 
-- [Node.js](https://nodejs.org/) (v18 or higher)
-- npm or yarn
+> A learning project, not affiliated with Spotify. The recommendation and year-in-review endpoints return sample text.
 
-### Installation
+---
 
-1. Clone the repository:
-   ```bash
-   git clone https://github.com/patelhashilkumar/spotify-clone.git
-   cd spotify-clone
-   ```
+## 🛠️ How it works
 
-2. Install dependencies:
-   ```bash
-   npm install
-   ```
+```mermaid
+flowchart LR
+    A["React app<br/>src/"] --> B["Express<br/>server.ts"]
+    B --> C["Prisma"]
+    C --> D[("SQLite")]
+```
 
-3. Set up the database:
-   ```bash
-   npx prisma generate
-   npx prisma db push
-   ```
+---
 
-4. Start the development server:
-   ```bash
-   npm run dev
-   ```
+## 💻 Quickstart
 
-5. Open your browser and navigate to `http://localhost:5173` (or the port Vite provides).
+You need Node.js 18 or newer.
+
+```bash
+git clone https://github.com/patelhashilkumar/spotify-clone.git
+cd spotify-clone
+npm install
+npx prisma generate
+npx prisma db push
+npm run dev
+```
+
+Open **http://localhost:3000**.
+
+---
+
+## 📝 API
+
+| Path | Purpose |
+|---|---|
+| `GET /api/songs` | List songs |
+| `POST /api/songs/:id/like` | Like or unlike |
+| `GET` `POST /api/playlists` | List or create playlists |
+| `PUT` `DELETE /api/playlists/:id` | Change or remove a playlist |
+| `POST /api/upload` | Upload a song |
+
+---
+
+## 🗂️ Repository
+
+```text
+src/          React interface
+server.ts     Express API
+prisma/       database schema and seed
+public/       audio files
+```
+
+---
 
 ## 📄 License
 
-This project is open-source and available under the MIT License.
+MIT
